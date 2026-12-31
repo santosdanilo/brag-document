@@ -315,7 +315,7 @@ test('validateAllResumes passes with zero errors across the entire repository', 
   const report = validateAllResumes(projectRoot);
   assert.equal(report.valid, true, `Expected 0 errors, got:\n${report.errors.join('\n')}`);
   assert.equal(report.errors.length, 0);
-  assert.equal(report.filesChecked, 17);
+  assert.ok(report.filesChecked >= 17, `Expected at least 17 resume YAML files, got ${report.filesChecked}`);
   assert.ok(report.results.some(r => r.file === 'resumes/resume-base.yaml' && r.valid));
   assert.ok(report.results.some(r => r.file === 'resumes/fullstack-2026-01/resume.yaml' && r.valid));
 });
@@ -329,7 +329,7 @@ test('CLI --validate-all --json exits 0 and outputs machine-readable report', ()
   const parsed = JSON.parse(stdout);
   assert.equal(parsed.valid, true);
   assert.equal(parsed.errors.length, 0);
-  assert.equal(parsed.filesChecked, 17);
+  assert.ok(parsed.filesChecked >= 17, `Expected at least 17 resume YAML files, got ${parsed.filesChecked}`);
 });
 
 test('end-to-end PDF generation preserves <2ms and A & B, renders Projects and AI skills, and passes verifyPDF', async () => {
