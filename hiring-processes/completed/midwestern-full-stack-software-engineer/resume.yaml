@@ -1,0 +1,64 @@
+# Midwestern Full-Stack Software Engineer (PATH 3.0) - job-specific resume
+# Run:
+#   cd .agents/skills/generate-custom-resumes/resume-generator && npm install
+#   node src/index.js \
+#     --custom hiring-processes/completed/midwestern-full-stack-software-engineer/resume.yaml \
+#     --output hiring-processes/completed/midwestern-full-stack-software-engineer/resume.pdf
+
+title: Full-Stack Software Engineer | TypeScript, Angular & Node.js
+
+introduction: |
+  Full-Stack Software Engineer with 7+ years building web and mobile applications in TypeScript, with deep Angular experience and Ionic-based mobile delivery.
+  Shipped a real-time natural gas trading platform end to end at GasHub, from REST API integration and a layered PostgreSQL back end to automated testing, cutting API latency by 95.7%.
+  Uses Claude Code daily for debugging, prototype-to-code conversion, and GitHub-integrated workflows, alongside AI-assisted delivery practices proven in production.
+
+experiences:
+  - id: gashub
+    keySkills: TypeScript, React, Node.js, NestJS, Deno, Drizzle ORM, PostgreSQL, Testing Library, Playwright, Claude Code
+    roles:
+      - id: gashub-fullstack
+        bullets:
+          - Use **Claude Code** daily to debug frontend issues, convert AI-rendered prototypes into production code, and work through **GitHub**-integrated and cloud agent workflows.
+          - Delivered a real-time natural gas trading platform prototype in under **3 weeks** using **React** and AI agents for market validation.
+          - Established a layered back-end architecture with **Zod** validation, use cases, repositories, and the **Unit of Work** pattern by migrating data access to **Drizzle ORM** on **Deno**, enabling atomic multi-step trading operations.
+          - Reduced back-end API warm latency by **95.7%** to approximately **132 ms** through request profiling, query parallelization, transaction consolidation, and **PostgreSQL** optimization.
+          - Stabilized frontend delivery during API structure changes by introducing an adapter layer that isolated backend response transformations.
+          - Reduced initial React mount time by **97%** and per-block data-load commit time by **94%** through systematic profiler-led refactors.
+          - Established automated quality coverage with **Testing Library** unit tests and **Playwright** end-to-end tests, and onboarded engineers by documenting business rules and technical architecture.
+
+  - id: mytime
+    keySkills: Angular, TypeScript, AngularJS, NgRx, Jest, Testing Library
+    roles:
+      - id: mytime-frontend
+        bullets:
+          - Modernized a business-critical payment system from **AngularJS** and CoffeeScript to **Angular** and **TypeScript** without interrupting operations.
+          - Made multi-step checkout and payment flows predictable and testable by introducing **NgRx** feature stores, effects, and actions.
+          - Reduced regression risk in core payment workflows by establishing high test coverage using **Jest** and **Testing Library**.
+          - Improved customer workflow usability and accessibility by implementing **W3C** standards across key screens.
+
+  - id: greenAnt
+    keySkills: Angular, Ionic, TypeScript, RxJS, Webpack, AWS Lambda, GitLab CI
+    roles:
+      - id: greenAnt-frontend
+        bullets:
+          - Completed a zero-downtime **AngularJS-to-Angular** migration for an electric-energy dashboard using **Webpack** dual-environment bundling.
+          - Launched an **Ionic** mobile app for invoice payment and energy-data monitoring, reusing **Angular** components and adapting the UX for mobile-first interactions.
+          - Decoupled PDF generation for invoice workflows into an **AWS Lambda** microservice and automated deployments with **GitLab CI**.
+
+  - id: twenty20
+    keySkills: Angular, TypeScript, Clean Architecture, SOLID, Jest, GitHub Actions
+    roles:
+      - id: twenty20-frontend
+        bullets:
+          - Architected a modular browser-based application from scratch using **Angular**, **SOLID**, and Clean Architecture principles.
+          - Established **Jest** tests, **GitHub Actions** CI/CD workflows, and linters as a foundation for consistent application development.
+
+skills:
+  languages: TypeScript, JavaScript
+  frontend: Angular, Ionic, CapacitorJS, React.js, Next.js, NgRx, RxJS, TanStack Virtual, Angular Material, Tailwind CSS
+  backend: Node.js, NestJS, Deno, Drizzle ORM, Supabase, Zod, REST APIs
+  databases: PostgreSQL, pgTAP
+  testing: Jest, Testing Library, Playwright
+  ai-tools: Claude Code, AI agents, Pencil.dev
+  devops: Git, GitHub Actions, GitLab CI, AWS Lambda, Docker
+  architecture: Layered Architecture, Clean Architecture, Unit of Work, API integration
