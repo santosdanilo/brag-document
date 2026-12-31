@@ -2,7 +2,7 @@
 
 **Brag Document potencializado com IA** — um repositório pessoal que transforma registros de carreira em uma base de conhecimento estruturada, pronta para ser consumida por agentes de IA.
 
-> O conceito de Brag Document foi popularizado por [Julia Evans (2019)](https://jvns.ca/blog/brag-documents/) como um documento vivo para registrar conquistas, contribuições e impacto profissional. Este repositório leva essa ideia além: ao estruturar o conteúdo em Markdown dentro de um repo Git, ele se torna **contexto rico para agentes de IA** (como o [Cursor](https://cursor.com)), habilitando automações que economizam horas de trabalho.
+> O conceito de Brag Document foi popularizado por [Julia Evans (2019)](https://jvns.ca/blog/brag-documents/) como um documento vivo para registrar conquistas, contribuições e impacto profissional. Este repositório leva essa ideia além: ao estruturar o conteúdo em Markdown dentro de um repo Git, ele se torna **contexto rico para agentes de IA** (como Cursor, Claude Code, OpenCode e Copilot), habilitando automações que economizam horas de trabalho.
 
 > Based on [AndreNeves97/brag-document](https://github.com/AndreNeves97/brag-document)
 
@@ -32,7 +32,10 @@ brag-document/
 │   ├── relevant-experiences.md
 │   ├── storytellings.md
 │   ├── personal-projects.md
-│   └── academic-projects-experiences.md
+│   ├── academic-projects-experiences.md
+│   ├── evidence-ledger.md        # Índice de claims verificadas (E-001+)
+│   ├── feedback-and-praise.md    # Feedbacks e elogios verificados
+│   └── evidence/                 # Relatórios, análises técnicas e demos
 │
 ├── knowledge-base/               # Conteúdos técnicos e de estudo
 │   ├── algorithms/               # Exercícios e anotações de algoritmos
@@ -45,19 +48,27 @@ brag-document/
 │   └── tech-leads-club/          # Conteúdos da comunidade Tech Leads Club
 │
 ├── hiring-processes/             # Processos seletivos
+│   ├── PIPELINE.md               # Visão geral gerada automaticamente
+│   ├── _templates/               # Templates para novos processos
 │   ├── in-progress/              # Em andamento
 │   └── completed/                # Finalizados (histórico)
 │
+├── brag-logs/                    # Registro contínuo de conquistas
 ├── evaluations/                  # Avaliações de performance
 ├── interview-preparation/        # Preparação para entrevistas (templates e roteiros)
 ├── guidelines/                   # Dicas de currículo, copywriting, busca de vagas e recrutadores
 ├── salary-compensations/         # Referências de compensação
 ├── linkedin-posts/               # Rascunhos e posts publicados
 ├── resumes/                      # Currículos em PDF e materiais de apresentação
+├── scripts/                      # Scripts de validação e automação
 │
-├── .cursor/
-│   └── skills/                   # Skills condicionais (automações específicas)
+├── .agents/
+│   └── skills/                   # Skills cross-agent (automações específicas)
 │
+├── AGENTS.md                     # Instruções canônicas para agentes de IA
+├── CLAUDE.md                     # Referência a AGENTS.md para Claude Code
+├── opencode.json                 # Configuração de MCPs para OpenCode
+├── package.json                  # Scripts npm de validação e pipeline
 └── README.md
 ```
 
@@ -65,10 +76,23 @@ brag-document/
 
 | Pasta | Propósito |
 |---|---|
-| `source-of-truth/` | **Dados canônicos** sobre perfil, experiências e storytellings. É a fonte que a IA prioriza para gerar qualquer output. |
+| `source-of-truth/` | **Dados canônicos** sobre perfil, experiências, evidências e storytellings. É a fonte que a IA prioriza para gerar qualquer output. |
 | `knowledge-base/` | **Base de conhecimento técnico.** Tudo que estudo (cursos, system design, algoritmos) fica registrado aqui e é reutilizado automaticamente nas preparações de entrevista e currículo. |
-| `hiring-processes/` | **Registro completo de cada processo seletivo** — job description, análise de fit, currículo gerado, preparação para entrevistas e resultado. |
-| `.agents/skills/` | **Automações condicionais** — workflows que a IA executa para tarefas específicas (registrar processo seletivo, gerar currículo, etc.). |
+| `hiring-processes/` | **Registro completo de cada processo seletivo** — job description, análise de fit, currículo gerado, preparação para entrevistas e resultado (`PIPELINE.md` consolidado). |
+| `brag-logs/` | **Registro rápido de conquistas** antes de consolidar em `source-of-truth/`. |
+| `.agents/skills/` | **Automações cross-agent** — workflows compartilhados entre ferramentas de IA (registrar processo seletivo, gerar currículo, capturar conquistas, auditar repo, etc.). |
+| `scripts/` | **Checks e automações** para manter links, currículos e pipeline consistentes. |
+
+---
+
+## Validação e automações
+
+Scripts disponíveis na raiz do repositório (`package.json`):
+
+- `npm run doctor` — executa verificações de saúde do repositório (estrutura, links, consistência)
+- `npm run pipeline` — regenera `hiring-processes/PIPELINE.md` a partir dos processos registrados
+- `npm run validate:resumes` — valida os arquivos YAML de currículo contra o schema esperado
+- `npm test` — executa a suíte de testes automatizados dos scripts
 
 ---
 
@@ -85,7 +109,7 @@ O fluxo geral segue este ciclo:
 │         └──────────┐    ┌────────────────┘                  │
 │                    ▼    ▼                                   │
 │              ┌──────────────┐                               │
-│              │  Cursor + IA │                               │
+│              │ Agentes + IA │                               │
 │              └──────┬───────┘                               │
 │                     │                                       │
 │         ┌───────────┼───────────┐                           │

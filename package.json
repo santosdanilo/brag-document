@@ -1,0 +1,12 @@
+{
+  "name": "brag-document",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "doctor": "node scripts/repo-doctor.mjs",
+    "doctor:strict": "node scripts/repo-doctor.mjs --strict",
+    "pipeline": "node scripts/pipeline-report.mjs --write",
+    "validate:resumes": "node .agents/skills/generate-custom-resumes/resume-generator/src/index.js --validate-all",
+    "test": "npm --prefix .agents/skills/generate-custom-resumes/resume-generator test"
+  }
+}

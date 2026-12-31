@@ -22,6 +22,9 @@ The **primary source of information**. Always prioritize files here over any oth
 - `storytellings.md` — Behavioral interview stories in STAR format (Situation, Task, Action, Result)
 - `personal-projects.md` — Side projects and open-source contributions
 - `academic-projects-experiences.md` — Academic background and research
+- `evidence-ledger.md` — Reusable index of verified career claims (`E-001`–`E-025+`), statuses, limits, and approved wording
+- `evidence/` — Supporting reports, analyses, screenshots, and demo recordings (e.g., `evidence/gashub/`, `evidence/sec-filings-rag/`)
+- `feedback-and-praise.md` — Verbatim manager feedback, peer praise, and performance review quotes
 
 Files in this folder self-declare their reliability. Some state "This can be considered the source of truth", others note content may be outdated. Respect these declarations.
 
@@ -36,8 +39,18 @@ Subfolders: `algorithms/`, `architecture/`, `artificial-intelligence/`, `courses
 
 ### `hiring-processes/` — Job application tracking
 
+- `PIPELINE.md` — Generated overview table of active and completed hiring processes (rebuild with `npm run pipeline`)
+- `_templates/` — Templates for registering new hiring processes consistently
 - `in-progress/` — Active processes. Each subfolder or file contains: job description, fit analysis, customized resume, interview preparation, and status
 - `completed/` — Archived processes with outcomes. Useful as reference for similar future roles
+
+### `brag-logs/` — Running achievement log
+
+Periodic brag log entries capturing raw accomplishments before they are promoted into `source-of-truth/`.
+
+### `scripts/` and root `package.json` — Validation & automations
+
+Repository scripts for health checks (`npm run doctor`), pipeline generation (`npm run pipeline`), resume validation (`npm run validate:resumes`), and automated tests (`npm test`).
 
 ### `evaluations/` — Performance reviews
 
@@ -112,7 +125,7 @@ Old or superseded content kept for historical reference.
 - Use the specific tools listed in `source-of-truth/` files — do not substitute or generalize
 - Distinguish between "Expert" and "Familiarity" proficiency levels when that distinction exists
 
-## AI Configuration (Cursor-specific)
+## AI Configuration (Cross-Agent Skills)
 
 ### Skills (`.agents/skills/`)
 
@@ -123,6 +136,12 @@ Old or superseded content kept for historical reference.
 | `generate-custom-resumes/` | Generate persona-based resume variations (frontend, backend, mobile, etc.) not tied to a specific hiring process |
 | `generate-excalidraw/` | Create diagrams, flowcharts, or visual content in Excalidraw format |
 | `grill-me/` | Conduct a one-question-at-a-time discovery loop to stress-test plans and resolve missing decisions or evidence |
+| `caveman/` | Ultra-compressed communication mode to cut token usage while keeping full technical accuracy |
+| `search-linkedin-jobs/` | Search and rank LinkedIn jobs and posts for target roles (requires project-scoped LinkedIn MCP server in `opencode.json`) |
+| `message-linkedin-recruiters/` | Draft personalized LinkedIn outreach to recruiters and send only after explicit confirmation (requires LinkedIn MCP server in `opencode.json`) |
+| `capture-brag/` | Capture raw achievements into `brag-logs/` and promote verified claims into `source-of-truth/` |
+| `draft-linkedin-post/` | Draft grounded LinkedIn posts derived from verified accomplishments in `source-of-truth/` |
+| `repo-audit/` | Audit repository integrity, links, placeholders, privacy rules, and evidence-ledger consistency |
 
 ## Key Behaviors
 

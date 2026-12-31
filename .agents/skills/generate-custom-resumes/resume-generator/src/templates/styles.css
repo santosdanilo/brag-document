@@ -145,6 +145,68 @@ h2 {
   border-radius: 2px;
 }
 
+/* ── Projects ── */
+.project-item {
+  margin-bottom: 8px;
+}
+
+.project-header {
+  margin-bottom: 1px;
+  font-size: 10.5pt;
+}
+
+.project-name {
+  font-weight: 700;
+  color: #111;
+}
+
+.project-stack {
+  font-style: italic;
+  color: #444;
+}
+
+.project-meta {
+  font-size: 10pt;
+  font-style: italic;
+  color: #444;
+  margin-bottom: 3px;
+}
+
+.project-meta a {
+  color: #444;
+  text-decoration: none;
+}
+
+.project-description {
+  font-size: 10.5pt;
+  line-height: 1.45;
+  color: #222;
+  margin-bottom: 3px;
+}
+
+.project-bullets {
+  list-style: disc;
+  margin-left: 18px;
+  margin-top: 2px;
+}
+
+.project-bullets li {
+  margin-bottom: 3px;
+  line-height: 1.45;
+}
+
+.project-bullets li strong {
+  font-weight: 700;
+}
+
+.project-bullets li code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 9.5pt;
+  background: #f4f4f4;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
 /* ── Education ── */
 .education-item {
   margin-bottom: 8px;

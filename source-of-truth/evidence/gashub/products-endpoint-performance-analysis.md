@@ -412,7 +412,7 @@ Step 3 reads from `credits`/`credit_ledger`. Step 4 reads from `product_rfq_sett
 
 ### ✅ Quick Win — Parallelize Steps 3 and 4 *(DONE)*
 
-**File:** [products/use-cases/list-products.ts](../supabase/functions/products/use-cases/list-products.ts)  
+**File:** `supabase/functions/products/use-cases/list-products.ts`  
 **Applied:** March 5, 2026 | **Actual saving:** ~1008ms (−33%)
 
 ```typescript
@@ -437,7 +437,7 @@ const [creditMap, { rfqSettingsMap, proposalsMap }] = await Promise.all([
 
 ### Medium — Merge Q1 and Q2 into a Single `drizzle.rls()` Transaction
 
-**File:** [products/repositories/products.drizzle.repository.ts](../supabase/functions/products/repositories/products.drizzle.repository.ts)
+**File:** `supabase/functions/products/repositories/products.drizzle.repository.ts`
 
 **Effort:** Medium | **Risk:** Low | **Expected saving:** ~1 additional RLS round-trip
 
@@ -486,7 +486,7 @@ CREATE INDEX CONCURRENTLY idx_products_status_type_created
 
 ### Fix 1 — Parallelize Steps 3 and 4
 
-**Files changed:** [products/use-cases/list-products.ts](../supabase/functions/products/use-cases/list-products.ts)
+**Files changed:** `supabase/functions/products/use-cases/list-products.ts`
 
 ```typescript
 // Before: sequential — credit check blocks RFQ enrichment
@@ -509,7 +509,7 @@ const [creditMap, { rfqSettingsMap, proposalsMap }] = await Promise.all([
 
 ### Fix 2 — Merge Steps 1 and 2 into a single `drizzle.rls()` transaction
 
-**Files changed:** [products/repositories/products.drizzle.repository.ts](../supabase/functions/products/repositories/products.drizzle.repository.ts), [products/use-cases/list-products.ts](../supabase/functions/products/use-cases/list-products.ts)
+**Files changed:** `supabase/functions/products/repositories/products.drizzle.repository.ts`, `supabase/functions/products/use-cases/list-products.ts`
 
 New `findManyWithExclusion` repository method runs everything in one `drizzle.rls()` call. The exclusion query runs first, then listing + count fire in parallel within the **same** Postgres transaction — saving a full `BEGIN / SET LOCAL / COMMIT` round-trip vs. the previous two-call approach.
 

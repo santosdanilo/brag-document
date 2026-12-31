@@ -57,6 +57,36 @@
       {{/each}}
     </section>
 
+    {{#if projects}}
+    <section class="projects">
+      <h2>Projects</h2>
+      {{#each projects}}
+      <div class="project-item">
+        <div class="project-header">
+          <span class="project-name">{{name}}</span>{{#if stack}} <span class="project-stack">— {{stack}}</span>{{/if}}
+        </div>
+        {{#if period}}
+        <div class="project-meta">{{period}}{{#if link}} · <a href="{{link}}">{{link}}</a>{{/if}}</div>
+        {{else}}
+        {{#if link}}
+        <div class="project-meta"><a href="{{link}}">{{link}}</a></div>
+        {{/if}}
+        {{/if}}
+        {{#if description}}
+        <p class="project-description">{{{md description}}}</p>
+        {{/if}}
+        {{#if bullets}}
+        <ul class="project-bullets">
+          {{#each bullets}}
+          <li>{{{md this}}}</li>
+          {{/each}}
+        </ul>
+        {{/if}}
+      </div>
+      {{/each}}
+    </section>
+    {{/if}}
+
     <section class="education">
       <h2>Education</h2>
       {{#each education}}
@@ -70,30 +100,14 @@
       {{/each}}
     </section>
 
+    {{#if (skillEntries skills)}}
     <section class="skills">
       <h2>Skills</h2>
-      {{#if skills.languages}}
-      <p><strong>Languages:</strong> {{skills.languages}}</p>
-      {{/if}}
-      {{#if skills.frontend}}
-      <p><strong>Frontend:</strong> {{skills.frontend}}</p>
-      {{/if}}
-      {{#if skills.backend}}
-      <p><strong>Backend:</strong> {{skills.backend}}</p>
-      {{/if}}
-      {{#if skills.databases}}
-      <p><strong>Databases:</strong> {{skills.databases}}</p>
-      {{/if}}
-      {{#if skills.testing}}
-      <p><strong>Testing:</strong> {{skills.testing}}</p>
-      {{/if}}
-      {{#if skills.devops}}
-      <p><strong>DevOps:</strong> {{skills.devops}}</p>
-      {{/if}}
-      {{#if skills.architecture}}
-      <p><strong>Architecture:</strong> {{skills.architecture}}</p>
-      {{/if}}
+      {{#each (skillEntries skills)}}
+      <p><strong>{{label}}:</strong> {{value}}</p>
+      {{/each}}
     </section>
+    {{/if}}
   </div>
 </body>
 </html>

@@ -4,9 +4,9 @@
 
 ## Summary
 
-Frontend Software Engineer with over seven years of experience and a strong foundation in Computer Science. I have successfully led projects that improved application performance, structure, and reduced downtime by migrating legacy AngularJS systems to modern Angular frameworks. Skilled in **Angular**, **Ionic**, **TypeScript**, and **Tailwind CSS**, with experience in supporting technologies required to launch applications, including **AWS** services and **CI/CD** configuration.
+Frontend-focused Full Stack Software Engineer with **8+ years** of Frontend experience (including **2 years** with **React**) and a strong foundation in Computer Science. I have led zero-downtime **AngularJS** to **Angular** migrations, built real-time **React** and **Supabase** workflows, and delivered performance optimizations across **Angular**, **React**, **TypeScript**, **Node.js**, **PostgreSQL**, **AWS**, and **CI/CD**.
 
-I consistently deliver scalable, high-quality code and have implemented CI/CD pipelines and AWS integrations to ensure robust and reliable applications for global users.
+I focus on scalable architecture, automated testing, and measurable performance improvements to deliver reliable web and mobile applications for global users.
 
 ## Skills
 
@@ -16,11 +16,18 @@ I consistently deliver scalable, high-quality code and have implemented CI/CD pi
 - **Backend:** Supabase, NestJS, Node.js, PostgreSQL
 
 ### Secondary Stack (Intermediate/Basic)
-- **Frontend:** AngularJS (CoffeeScript), RxJS, Webpack, PrimeNG, W3C Accessibility
-- **Backend:** Java, Docker
+- **Frontend:** AngularJS (CoffeeScript), RxJS, Webpack, PrimeNG, W3C Accessibility, TanStack Virtual
+- **Workflow & Design:** Pencil.dev
+- **Backend:** Java, Docker, Drizzle ORM, Deno, Zod
 - **Cloud:** Amazon Web Services (AWS), AWS Lambda, Amazon S3
 - **DevOps:** CI/CD, GitHub Actions, GitLab CI
 - **Languages:** JavaScript, CSS
+
+### Personal / Course Projects (Familiarity)
+> Used in personal and course projects only (see `personal-projects.md` and `evidence-ledger.md` entries `E-019`, `E-020`, `E-025`) — not professional production experience.
+
+- **Backend & Languages:** Python, Django, FastAPI
+- **AI / Retrieval:** Qdrant, RAG / Hybrid Retrieval (RRF, ColBERT), Groq API, scikit-learn, NumPy
 
 ## Languages
 
