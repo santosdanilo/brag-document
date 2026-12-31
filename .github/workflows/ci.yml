@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install poppler-utils
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+
+      - name: Install resume-generator dependencies
+        run: npm ci --prefix .agents/skills/generate-custom-resumes/resume-generator
+
+      - name: Run repository doctor (strict)
+        run: npm run doctor:strict
+
+      - name: Validate resume YAML files
+        run: npm run validate:resumes
+
+      - name: Run resume-generator tests
+        run: npm test

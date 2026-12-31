@@ -1,0 +1,2 @@
+# Track future demo recordings with Git LFS (applies prospectively without rewriting existing history).
+*.mp4 filter=lfs diff=lfs merge=lfs -text

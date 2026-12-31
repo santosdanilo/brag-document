@@ -44,6 +44,7 @@ Before drafting the profile-match analysis or `resume.yaml`:
 3. Map each requirement to evidence IDs from `source-of-truth/evidence-ledger.md` or direct canonical source paths.
 4. Mark the match as **Strong**, **Partial**, or **None** and classify the claim as **confirmed**, **needs confirmation**, or **do not claim**.
 5. Give every high-priority requirement a resume treatment, an explicit gap, or a recruiter question.
+6. Complete the **1–5 Fit Score Go/No-Go gate** in `job-to-evidence-matrix.md` before investing time in resume tailoring (record the weighted decision and stop or ask clarifying questions if the role is a weak fit).
 
 Do not use a job-description keyword as evidence. A missing match is a gap, not an invitation to infer experience.
 
@@ -71,20 +72,31 @@ Before creating `resume.yaml`, complete the matrix and check every selected clai
 2. Use `id`-based matching to override specific companies/roles/bullets
 3. Keep a traceable mapping from each tailored claim to a confirmed evidence ID or canonical source path in the job-to-evidence matrix
 4. Follow the instructions in `.agents/skills/generate-custom-resumes/resume-generator/README.md` (section "Adding a New Hiring Process")
-5. Generate the PDF:
+5. Validate `resume.yaml`, generate the PDF, and verify the rendered output (optionally pass `--max-pages 2` to enforce a two-page limit):
 
 ```bash
 cd .agents/skills/generate-custom-resumes/resume-generator && npm install
-# Resume only
+
+# 1. Validate YAML structure and IDs before generating
 node src/index.js \
   --custom hiring-processes/in-progress/{company}-{role}/resume.yaml \
-  --output hiring-processes/in-progress/{company}-{role}/resume.pdf
+  --validate
 
-# Resume + cover letter (if cover-letter.md exists in the process directory)
+# 2. Generate resume only
 node src/index.js \
   --custom hiring-processes/in-progress/{company}-{role}/resume.yaml \
   --output hiring-processes/in-progress/{company}-{role}/resume.pdf \
-  --cover-letter hiring-processes/in-progress/{company}-{role}/cover-letter.md
+  --verify-pdf
+
+# 2b. Or generate resume + cover letter (if cover-letter.md exists in the process directory)
+node src/index.js \
+  --custom hiring-processes/in-progress/{company}-{role}/resume.yaml \
+  --output hiring-processes/in-progress/{company}-{role}/resume.pdf \
+  --cover-letter hiring-processes/in-progress/{company}-{role}/cover-letter.md \
+  --verify-pdf
+
+# Optional: enforce a maximum page count (e.g., 2 pages)
+# Add --max-pages 2 alongside --verify-pdf
 ```
 
 **YAML customization reference:**
@@ -123,6 +135,7 @@ If the user provides the initial recruiter message, generate a professional repl
    - **End date**
    - **Final status** (e.g., "Process completed", "Offer received", "Rejected", "Withdrawn")
    - **Outcome** details (offer terms, rejection reason, learnings, etc.)
+3. Run `npm run pipeline` from the repository root to regenerate `hiring-processes/PIPELINE.md`
 
 ## Reference Files
 

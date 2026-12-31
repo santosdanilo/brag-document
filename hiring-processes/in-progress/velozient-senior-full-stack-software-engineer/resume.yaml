@@ -57,6 +57,7 @@ experiences:
           - Built an **Angular** SPA for internal military-administration data, applying UX practices for usability.
 
   - id: sec-filings-personal-project
+    allowNew: true
     company: SEC Filings RAG — Personal Course Project
     roles:
       - id: sec-filings-rag

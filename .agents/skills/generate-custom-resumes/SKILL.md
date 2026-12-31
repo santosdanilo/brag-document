@@ -48,7 +48,26 @@ experiences:
         bullets:
           - Rewritten bullet emphasizing perspective-relevant impact
         keySkills: Perspective, Relevant, Skills
+
+# Optional: omit base experiences by ID when not relevant to this persona
+# excludeExperiences:
+#   - older-company-id
+
+# Optional: highlight relevant personal or open-source projects
+# (see .agents/skills/generate-custom-resumes/resume-generator/README.md for fields)
+# projects:
+#   - ...
+
+# Optional: override skill groups using flexible category keys
+# skills:
+#   languages: TypeScript, JavaScript
+#   frontend: React, Angular
 ```
+
+Key options:
+- `excludeExperiences`: omit irrelevant base experience entries by `id`
+- `projects`: optional section for highlighting personal or open-source projects (see generator README for exact fields)
+- `skills`: accepts flexible category keys tailored to the target persona
 
 Cross-reference `source-of-truth/work-experience.md`, `source-of-truth/relevant-experiences.md`, and `source-of-truth/evidence-ledger.md` to select the most impactful bullets for the chosen perspective.
 
@@ -73,9 +92,17 @@ The resume generator lives at `.agents/skills/generate-custom-resumes/resume-gen
 
 ```bash
 cd .agents/skills/generate-custom-resumes/resume-generator && npm install
+
+# 1. Validate YAML structure and IDs before generating
 node src/index.js \
   --custom resumes/{perspective}-{year}-{sequence}/resume.yaml \
-  --output resumes/{perspective}-{year}-{sequence}/resume.pdf
+  --validate
+
+# 2. Generate the PDF and verify the rendered output
+node src/index.js \
+  --custom resumes/{perspective}-{year}-{sequence}/resume.yaml \
+  --output resumes/{perspective}-{year}-{sequence}/resume.pdf \
+  --verify-pdf
 ```
 
 Add a comment at the top of the YAML with the generation command for future reference.

@@ -10,6 +10,23 @@ Use one copy of this file at `hiring-processes/in-progress/{company}-{role}/job-
 - **Last reviewed:**
 - **Status:** Draft / Ready for resume / Needs clarification
 
+## Pre-Tailoring Fit Score (1–5) & Go/No-Go Gate
+
+Score the role before investing in `resume.yaml` or application materials.
+
+| Criterion | Score (1–5) | Rationale / Blocker |
+|---|---|---|
+| Core Stack Match |  |  |
+| Seniority & Scope Alignment |  |  |
+| Remote & Geography Eligibility |  |  |
+| Domain / Product / AI Alignment |  |  |
+| **Overall Fit Score (1–5)** |  | Average of criteria above (or lower if a hard blocker applies) |
+
+**Go/No-Go Rules:**
+- **4.0–5.0:** Proceed
+- **3.0–3.9:** Proceed selectively / clarify gaps first
+- **<3.0:** Skip
+
 ## Instructions
 
 - Extract requirements from the job description before drafting the profile match or resume.
