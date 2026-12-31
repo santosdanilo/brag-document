@@ -1,5 +1,5 @@
 # Generate from the repository root:
-# PUPPETEER_EXECUTABLE_PATH=/usr/bin/google-chrome node .agents/skills/generate-custom-resumes/resume-generator/src/index.js --custom hiring-processes/in-progress/velozient-senior-full-stack-software-engineer/resume.yaml --output hiring-processes/in-progress/velozient-senior-full-stack-software-engineer/resume.pdf
+# PUPPETEER_EXECUTABLE_PATH=/usr/bin/google-chrome node .agents/skills/generate-custom-resumes/resume-generator/src/index.js --custom hiring-processes/completed/velozient-senior-full-stack-software-engineer/resume.yaml --output hiring-processes/completed/velozient-senior-full-stack-software-engineer/resume.pdf
 # Claim traceability: job-to-evidence-matrix.md. All selected claims: confirmed.
 title: Senior Full Stack Software Engineer
 

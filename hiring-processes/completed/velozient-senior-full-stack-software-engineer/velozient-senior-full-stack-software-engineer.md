@@ -3,8 +3,13 @@
 - **Company:** Velozient; client name undisclosed
 - **Position:** Senior Full Stack Software Engineer (React / Python / Go / Node.js or Java)
 - **Registered:** 2026-10-30
-- **Status:** Opportunity received; application materials prepared
-- **Last update:** 2026-10-30
+- **Status:** Closed at user's request
+- **End date:** 2026-12-31
+- **Last update:** 2026-12-31
+
+### Outcome
+
+Process closed at the user's request before a hiring outcome was recorded. Application materials remained prepared without a confirmed submission or interview.
 
 ### Process Summary
 
